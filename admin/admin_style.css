@@ -1,0 +1,171 @@
+:root {
+    --navy: #0a3e5b;
+    --gold: #e2a54d;
+    --light: #efefef;
+}
+
+
+/* Base layout */
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background: var(--light);
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100%;
+    background: var(--navy);
+    padding-top: 70px;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    z-index: 1050;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--gold);
+}
+
+.menu-header {
+    color: var(--gold);
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+
+/* Submenu */
+
+.submenu a {
+    padding-left: 45px;
+    font-size: 14px;
+}
+
+
+/* Navbar */
+
+.navbar {
+    background: var(--navy) !important;
+    z-index: 1100;
+}
+
+
+/* Content */
+
+.content {
+    margin-left: 260px;
+    padding: 30px;
+    flex: 1;
+    transition: margin-left 0.3s ease;
+}
+
+
+/* Tables */
+
+.table {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+
+/* Buttons */
+
+.btn-primary {
+    background: var(--navy);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #072f44;
+}
+
+.btn-success {
+    background: var(--gold);
+    border: none;
+}
+
+.btn-success:hover {
+    background: #c98c34;
+}
+
+
+/* Footer */
+
+footer {
+    background: var(--navy);
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+    font-size: 14px;
+    margin-left: 260px;
+    transition: margin-left 0.3s ease;
+}
+
+
+/* Sidebar toggle states */
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar.closed {
+    transform: translateX(-260px);
+}
+
+.content.shifted,
+footer.shifted {
+    margin-left: 0;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-260px);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .content,
+    footer {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+    .navbar .navbar-brand {
+        font-size: 16px;
+    }
+    .table-responsive {
+        font-size: 14px;
+    }
+}

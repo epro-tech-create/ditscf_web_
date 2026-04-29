@@ -1,0 +1,163 @@
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+/* Background on entire page */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: url('images/hero-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+
+/* Dark overlay for readability */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}
+
+
+/* Navbar adjustments */
+
+.navbar {
+    background-color: rgba(13, 110, 253, 0.85) !important;
+    /* semi-transparent blue */
+    z-index: 1000;
+}
+
+
+/* Hero banner styles */
+
+.hero-banner {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #ffc107;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-title {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    font-weight: 500;
+    margin-top: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 8px;
+    color: #fff;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-join {
+    margin-top: 25px;
+    font-weight: 600;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    padding: 10px 25px;
+}
+
+
+/* Content container with semi-transparent background */
+
+.container,
+h2.section-title,
+p,
+ul,
+blockquote {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.section-title {
+    font-weight: bold;
+    color: #0d6efd;
+    text-align: center;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    background: transparent;
+    /* section titles stand out */
+    padding: 0;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.highlight-yellow {
+    background-color: #ffc107;
+    /* Bootstrap’s yellow */
+    color: #000;
+    /* Black text */
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+
+/* Images styling */
+
+.wards img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+
+/* Responsive blockquote */
+
+blockquote p {
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    margin: 0;
+}
+
+
+/* Footer styles */
+
+footer.bg-dark {
+    background-color: rgba(0, 0, 0, 0.75) !important;
+    color: #ddd !important;
+    position: relative;
+    z-index: 10;
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    .btn-join {
+        width: 100%;
+    }
+    .container,
+    p,
+    ul,
+    blockquote {
+        padding: 10px 15px;
+    }
+}
